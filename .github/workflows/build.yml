@@ -14,9 +14,10 @@ jobs:
         run: brew install xcodegen
 
       - name: Generate Xcode Project
-        run: |
-          xcodegen
-          xcodebuild -project XSign.xcodeproj -create-scheme
+        run: xcodegen
+
+      - name: List Schemes
+        run: xcodebuild -project XSign.xcodeproj -list
 
 
       - name: Build and Archive
