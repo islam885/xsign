@@ -40,6 +40,11 @@ struct FilesView: View {
         .sheet(isPresented: $showingImport) {
             ImportView { showingImport = false }
         }
+        .sheet(item: $selectedFile) { file in
+            SignModalView(ipaFile: file) {
+                selectedFile = nil
+            }
+        }
         .onAppear(perform: loadFiles)
     }
     
