@@ -5,7 +5,7 @@ options:
   targets:
     XSign:
       productSpec:
-        type: bundle
+        type: app
         platform: iOS
         deploymentTarget: "16.0"
       sources:
