@@ -1,69 +1,83 @@
 # 🌌 XSign
 
-**XSign** is a modern, high-performance iOS application designed for managing and signing IPA files. Built with a "Liquid Glass" aesthetic, it brings a futuristic, minimalist experience to iOS system utility tools.
+**XSign** — это современное и высокопроизводительное iOS-приложение для управления IPA-файлами и их подписи. Созданное в эстетике **«Liquid Glass»**, оно превращает системный инструмент в футуристичный и минималистичный опыт взаимодействия с iOS.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Platform](https://img.shields.io/badge/platform-iOS-lightgrey)
-![Language](https://img.shields.io/badge/language-Swift-orange)
-![Framework](https://img.shields.io/badge/framework-SwiftUI-blue)
+![Version](https://img.shields.io/badge/версия-1.0.0-blue)
+![Platform](https://img.shields.io/badge/платформа-iOS-lightgrey)
+![Language](https://img.shields.io/badge/язык-Swift-orange)
+![Framework](https://img.shields.io/badge/фреймворк-SwiftUI-blue)
 
 ---
 
-## ✨ Features
+## ✨ Особенности
 
-- 💎 **Liquid Glass UI**: A stunning interface based on glassmorphism, deep dark themes (`#0A0A0A`), and native system blurs.
-- 📁 **Advanced File Management**: Navigate, rename, and organize your IPA files and certificates directly on your device.
-- ✍️ **IPA Signing**: Seamlessly pair IPA files with `.p12` or `.cert` certificates to prepare them for installation.
-- 🚀 **Native Performance**: Fully rewritten in Swift/SwiftUI for maximum efficiency and fluidity.
-- ☁️ **Cloud Build**: Integrated with GitHub Actions for automated builds without needing a local Mac.
+- 💎 **Интерфейс Liquid Glass**: Потрясающий дизайн на основе глассморфизма, глубокие темные тона (`#0A0A0A`) и нативные системные размытия.
+- 📁 **Продвинутое управление файлами**: Навигация, переименование и организация ваших IPA-файлов и сертификатов прямо на устройстве.
+- ✍️ **Подпись IPA**: Бесшовное связывание IPA-файлов с сертификатами `.p12` или `.cert` для подготовки их к установке.
+- 🚀 **Нативная производительность**: Полностью переписано на Swift/SwiftUI для достижения максимальной плавности и эффективности.
+- ☁️ **Облачная сборка**: Интеграция с GitHub Actions позволяет собирать приложение без необходимости иметь локальный Mac.
 
-## 🎨 Design Philosophy
+## 🎨 Философия дизайна
 
-XSign is designed to feel like a natural extension of iOS, while pushing the boundaries of visual style:
-- **Color Palette**: Pure black backgrounds with white accents and translucent glass surfaces.
-- **Interactions**: Heavy use of `Haptics` and `SwiftUI` animations for a tactile feel.
-- **Typography**: Clean, bold system fonts for maximum readability.
+XSign задуман как естественное, но премиальное расширение iOS. Основной акцент сделан на визуальном совершенстве:
 
-## 🛠 Tech Stack
+- **Цветовая палитра**: Чистый черный фон в сочетании с белыми акцентами и полупрозрачными стеклянными поверхностями.
+- **Взаимодействие**: Активное использование тактильного отклика (`Haptics`) и сложных анимаций SwiftUI для создания ощущения физического объекта.
+- **Типографика**: Чистые и жирные системные шрифты для обеспечения идеальной читаемости в любом освещении.
 
-- **Language**: Swift 5.9+
-- **UI Framework**: SwiftUI
-- **Project Generation**: XcodeGen (to enable Windows-to-GitHub development)
+## 🛠 Технологический стек
+
+- **Язык**: Swift 5.9+
+- **UI-фреймворк**: SwiftUI
+- **Генерация проекта**: XcodeGen (позволяет вести разработку в Windows $\rightarrow$ GitHub $\rightarrow$ macOS)
 - **CI/CD**: GitHub Actions (macOS runners)
-- **Storage**: iOS FileSystem (Documents directory)
+- **Хранилище**: iOS FileSystem (Documents directory)
 
-## 🚀 Build & Installation
+## 🚀 Сборка и установка
 
-### For Developers (Build via GitHub)
-You don't need a Mac to build the project. XSign uses **XcodeGen** to generate the project on the fly in the cloud.
+### ☁️ Облачная сборка (через GitHub)
+Вам не нужен Mac для сборки проекта. XSign использует **XcodeGen** для генерации проекта «на лету» в облаке.
 
-1. Fork this repository.
-2. Go to the **Actions** tab.
-3. Select **Build IPA** and click **Run workflow**.
-4. Download the resulting `.ipa` artifact from the build logs.
+1. Сделайте **Fork** этого репозитория.
+2. Перейдите во вкладку **Actions**.
+3. Выберите воркфлоу **Build IPA** и нажмите **Run workflow**.
+4. Скачайте готовый `.ipa` файл из артефактов сборки.
 
-### Manual Build (Xcode)
-If you have a Mac:
+### 💻 Локальная сборка (Xcode)
+Если у вас есть Mac:
+
 ```bash
+# Установите XcodeGen
 brew install xcodegen
+
+# Сгенерируйте проект
 xcgen
+
+# Откройте в Xcode
 open XSign.xcodeproj
 ```
 
-## 📂 Project Structure
+## 📂 Структура проекта
 
 ```text
 XSign/
-├── .github/workflows/   # CI/CD Pipelines (Build IPA)
+├── .github/workflows/   # Конвейеры CI/CD (Сборка IPA)
 ├── src/
-│   ├── Theme/          # Glassmorphism, Colors & Modifiers
-│   ├── Views/          # SwiftUI Screens (Files, Signing, etc.)
-│   ├── Services/       # Business Logic (FileService, SigningService)
-│   └── Models/         # Data Structures
-├── project.yml         # XcodeGen Project Configuration
+│   ├── Theme/          # Глассморфизм, Цвета и Модификаторы
+│   ├── Views/          # Экраны SwiftUI (Файлы, Подпись и т.д.)
+│   ├── Services/       # Бизнес-логика (FileService, SigningService)
+│   └── Models/         # Структуры данных
+├── project.yml         # Конфигурация проекта XcodeGen
 └── README.md
 ```
 
+## 🤝 Участие в разработке
+
+Мы всегда рады новым идеям и улучшениям! 
+1. Создайте ветку для вашего изменения.
+2. Оформите Pull Request с описанием внесенных правок.
+3. Убедитесь, что ваши изменения соответствуют эстетике «Liquid Glass».
+
 ---
 
-<p align="center">Developed with ❤️ for the iOS Community</p>
+<p align="center">Создано с ❤️ для сообщества iOS</p>
