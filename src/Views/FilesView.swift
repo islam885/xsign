@@ -1,5 +1,9 @@
 import SwiftUI
 
+extension URL: Identifiable {
+    public var id: String { absoluteString }
+}
+
 struct FilesView: View {
     @State private var files: [URL] = []
     @State private var currentURL: URL = FileService.shared.rootURL
