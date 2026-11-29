@@ -29,9 +29,7 @@ struct FilesView: View {
                                         selectedFile = file
                                     }
                                 }
-                                .onLongPressGesture {
-                                    selectedFile = file
-                                }
+
                         }
                     }
                     .padding(.horizontal, 20)
