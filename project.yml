@@ -9,7 +9,10 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: src
+      - path: src/XSignApp.swift
+      - path: src/Views
+      - path: src/Services
+      - path: src/Theme
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.islam885.xsign
