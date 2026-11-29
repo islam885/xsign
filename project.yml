@@ -1,14 +1,13 @@
 name: XSign
 options:
   bundleId: com.islam885.xsign
-  deploymentTarget: "16.0"
 
 targets:
   XSign:
     platform: ios
+    deploymentTarget: "16.0"
     productSpec:
       productType: app
-      deploymentTarget: "16.0"
     sources:
       - path: src
     settings:
