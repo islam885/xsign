@@ -1,15 +1,23 @@
 name: XSign
 options:
-  bundleId: com.islam885.xsign
+  bundleIdPrefix: com.islam885
+  deploymentTarget:
+    iOS: "16.0"
 
 targets:
   XSign:
-    platform: ios
-    deploymentTarget: "16.0"
-    productSpec:
-      productType: app
+    type: application
+    platform: iOS
     sources:
       - path: src
     settings:
-      GCC_ENABLE_OBJC_ARC: yes
-      SWIFT_VERSION: 5.0
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.islam885.xsign
+        GCC_ENABLE_OBJC_ARC: YES
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
