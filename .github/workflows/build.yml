@@ -16,38 +16,26 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen
 
-      - name: List Schemes
-        run: xcodebuild -project XSign.xcodeproj -list
-
-
-      - name: Build and Archive
+      - name: Build Unsigned App
         run: |
-          xcodebuild -project XSign.xcodeproj -scheme XSign -sdk iphoneos -configuration Release archive -archivePath XSign.xcarchive
-        env:
-          # Note: In a real scenario, you need to add your distribution certificates to GitHub Secrets
-          # and import them here via a shell script.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          xcodebuild -project XSign.xcodeproj \
+            -scheme XSign \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
 
-      - name: Export IPA
+      - name: Package IPA
         run: |
-          # This requires an ExportOptions.plist. 
-          # Since we are simulating a fully automatic build, 
-          # we create a generic one for the build process.
-          echo '<?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-              <key>method</key>
-              <string>ad-hoc</string>
-              <key>signingStyle</key>
-              <string>automatic</string>
-          </dict>
-          </plist>' > ExportOptions.plist
-          
-          xcodebuild -exportArchive -archivePath XSign.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build
+          mkdir -p build/Payload
+          cp -r build/DerivedData/Build/Products/Release-iphoneos/XSign.app build/Payload/
+          cd build && zip -qr XSign.ipa Payload
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: xsign-ipa
-          path: build/*.ipa
+          path: build/XSign.ipa
