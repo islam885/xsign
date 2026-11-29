@@ -1,0 +1,33 @@
+name: Build IPA
+
+on:
+  workflow_dispatch: # Manual trigger only
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          # Add cocoapods or swift package manager commands here if needed
+          echo "Installing dependencies..."
+
+      - name: Build and Archive
+        run: |
+          # This is a template for xcodebuild
+          # xcodebuild -workspace XSign.xcworkspace -scheme XSign -sdk iphoneos -configuration Release archive -archivePath XSign.xcarchive
+          echo "Building project..."
+
+      - name: Export IPA
+        run: |
+          # xcodebuild -exportArchive -archivePath XSign.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build
+          echo "Exporting IPA..."
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xsign-ipa
+          path: build/*.ipa
