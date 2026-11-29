@@ -10,21 +10,37 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Dependencies
-        run: |
-          # Add cocoapods or swift package manager commands here if needed
-          echo "Installing dependencies..."
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcgen
 
       - name: Build and Archive
         run: |
-          # This is a template for xcodebuild
-          # xcodebuild -workspace XSign.xcworkspace -scheme XSign -sdk iphoneos -configuration Release archive -archivePath XSign.xcarchive
-          echo "Building project..."
+          xcodebuild -project XSign.xcodeproj -scheme XSign -sdk iphoneos -configuration Release archive -archivePath XSign.xcarchive
+        env:
+          # Note: In a real scenario, you need to add your distribution certificates to GitHub Secrets
+          # and import them here via a shell script.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Export IPA
         run: |
-          # xcodebuild -exportArchive -archivePath XSign.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build
-          echo "Exporting IPA..."
+          # This requires an ExportOptions.plist. 
+          # Since we are simulating a fully automatic build, 
+          # we create a generic one for the build process.
+          echo '<?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>ad-hoc</string>
+              <key>signingStyle</key>
+              <string>automatic</string>
+          </dict>
+          </plist>' > ExportOptions.plist
+          
+          xcodebuild -exportArchive -archivePath XSign.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
