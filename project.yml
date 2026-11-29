@@ -2,7 +2,7 @@ name: XSign
 options:
   bundleIdPrefix: com.islam885
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "18.0"
 
 targets:
   XSign:
