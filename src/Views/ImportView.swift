@@ -82,28 +82,34 @@ struct ImportView: View {
         }
     }
     
-    private func importFiles(_ urls: [URL]) {
-        var importedCount = 0
-        for url in urls {
-            let accessing = url.startAccessingSecurityScopedResource()
-            defer {
-                if accessing { url.stopAccessingSecurityScopedResource() }
-            }
-            
-            let destination = FileService.shared.rootURL.appendingPathComponent(url.lastPathComponent)
-            do {
-                if FileManager.default.fileExists(atPath: destination.path) {
-                    try FileManager.default.removeItem(at: destination)
+            private func importFiles(_ urls: [URL]) {
+                var importedCount = 0
+                for url in urls {
+                    let accessing = url.startAccessingSecurityScopedResource()
+                    defer {
+                        if accessing { url.stopAccessingSecurityScopedResource() }
+                    }
+                    
+                    let destination = FileService.shared.rootURL.appendingPathComponent(url.lastPathComponent)
+                    do {
+                        if FileManager.default.fileExists(atPath: destination.path) {
+                            try FileManager.default.removeItem(at: destination)
+                        }
+                        try FileManager.default.copyItem(at: url, to: destination)
+                        importedCount += 1
+                    } catch {
+                        print("❌ Import error: \(error.localizedDescription)")
+                        statusText = "Ошибка: \(url.lastPathComponent)"
+                    }
                 }
-                try FileManager.default.copyItem(at: url, to: destination)
-                importedCount += 1
-            } catch {
-                statusText = "Не удалось скопировать \(url.lastPathComponent): \(error.localizedDescription)"
+                
+                if importedCount > 0 {
+                    statusText = "✅ Импортировано: \(importedCount)"
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                        self.onDismiss()
+                    }
+                } else {
+                    statusText = "❌ Не удалось импортировать файлы"
+                }
             }
-        }
-        
-        if importedCount > 0 {
-            onDismiss()
-        }
-    }
 }
