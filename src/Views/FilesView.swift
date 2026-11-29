@@ -25,7 +25,7 @@ struct FilesView: View {
                                     if isDirectory(file) {
                                         currentURL = file
                                         loadFiles()
-                                    } else if file.pathExtension.lowercased() == "ipa" {
+                                    } else if ["ipa", "ip"].contains(file.pathExtension.lowercased()) {
                                         selectedFile = file
                                     }
                                 }
